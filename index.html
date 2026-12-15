@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Lapindo Insight – Prioritas Zona</title>
+<meta name="claude:search" content="Dashboard peta interaktif prioritas pemantauan zona Lumpur Lapindo (Porong, Sidoarjo) tahun 2020–2025. Pilih tahun, klik zona A–E untuk melihat karakter, dan bandingkan algoritma Greedy dengan Dynamic Programming (knapsack 0/1) pada kapasitas luas yang bisa diatur. Tema cokelat tanah hangat seperti dashboard geospasial.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4ede1;--card:#e9dcc6;--card2:#fbf7ef;--side:#4a3728;--ink:#2b2018;--mut:#7a6a58;--acc:#9a6b1f;--acc2:#c9a66b;--line:#d6c6aa;--g:#2f5fb3;--d:#b3261e;--map:#2c3a2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1812;--card:#352a20;--card2:#2a2018;--side:#150f0a;--ink:#f1e6d3;--mut:#b5a48c;--line:#4a3b2c;--map:#1b251d}}
+:root[data-theme="dark"]{--bg:#1f1812;--card:#352a20;--card2:#2a2018;--side:#150f0a;--ink:#f1e6d3;--mut:#b5a48c;--line:#4a3b2c;--map:#1b251d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh}
+nav{width:210px;background:var(--side);color:#f1e6d3;padding:22px 14px;flex:none;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:19px;letter-spacing:.5px;line-height:1.1;margin:0 8px 26px;display:flex;gap:10px;align-items:center}
+.logo i{font-style:normal;font-size:30px}
+nav a{display:block;padding:10px 12px;border-radius:9px;color:#d9c8ad;text-decoration:none;margin-bottom:4px;cursor:pointer}
+nav a.on{background:var(--acc);color:#fff;font-weight:600}
+main{flex:1;min-width:0;padding:20px 24px 40px}
+h1{font-size:23px;margin:0 0 2px;letter-spacing:.2px}h2{font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:10px;padding:10px 14px}.stat small{color:var(--mut);display:block}.stat b{font-size:16px}
+.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:230px 1fr;gap:12px}
+.yrs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px;background:#8d7662;color:#fff}
+button.on{background:var(--acc)}button:hover{filter:brightness(1.08)}
+.yrs .full{grid-column:1/3}
+.mapbox{position:relative;background:var(--map);border-radius:12px;height:470px;overflow:hidden;touch-action:none}
+.mapbox svg{width:100%;height:100%;display:block;cursor:grab}
+.zoom{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px}.zoom button{width:32px;padding:5px;background:var(--card2);color:var(--ink)}
+.legend{position:absolute;right:10px;top:10px;background:var(--card2);border-radius:8px;padding:8px 10px;font-size:12px;max-width:190px}
+.legend div{display:flex;align-items:center;gap:6px;margin:2px 0}.sw{width:16px;height:10px;border-radius:2px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:#000c;color:#fff;padding:5px 9px;border-radius:6px;font-size:12px;display:none}
+.zp{cursor:pointer;stroke:#0008;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:filter .15s}.zp:hover{filter:brightness(1.2)}
+.zl{fill:#fff;font-weight:800;pointer-events:none;paint-order:stroke;stroke:#0008;stroke-width:3px}
+.ring{fill:none;pointer-events:none;vector-effect:non-scaling-stroke}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.kv span:nth-child(odd){color:var(--mut)}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:3px 0 7px}.bar i{display:block;height:100%;background:var(--acc)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;margin-right:4px}
+.big{font-size:30px;font-weight:800}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--side);color:#fff;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.note{font-size:12.5px;color:var(--mut)}.warn{background:#9a6b1f22;border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.rowb{display:grid;grid-template-columns:70px 1fr 60px;align-items:center;gap:8px;margin:5px 0}.rowb .bar{margin:0;height:14px}
+.demo{display:inline-block;background:var(--side);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.pg{display:none}.pg.on{display:block}
+@media(max-width:860px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;gap:4px;overflow-x:auto;padding:10px}.logo{display:none}nav a{white-space:nowrap;margin:0}
+.stats{grid-template-columns:1fr 1fr}.grid,.two{grid-template-columns:1fr}.mapbox{height:380px}}
+</style></head><body>
+<nav><div class="logo"><i>🌍</i><span>LAPINDO<br>INSIGHT</span></div>
+<a data-p="peta" class="on">🗺️ Peta & Zona</a><a data-p="algo">⚖️ Greedy vs DP</a><a data-p="metode">📐 Metode & Data</a></nav>
+<main>
+<div class="pg on" id="peta">
+<h1>PETA PRIORITAS: Pemantauan Zona Lumpur Lapindo</h1>
+<p class="sub">Porong, Sidoarjo · 5 zona (A–E) · Data Sentinel-1, Sentinel-2, curah hujan & elevasi</p>
+<div class="stats"><div class="stat"><small>Periode terpilih</small><b id="sYear">–</b></div><div class="stat"><small>Luas studi</small><b>655,3 ha (5 zona)</b></div><div class="stat"><small>Rentang data</small><b>2020 – 2025</b></div><div class="stat"><small>Metode skor</small><b>Min-Max + Bobot Entropy</b></div></div>
+<div class="grid"><div>
+<div class="card"><h2>Filter tahun</h2><div class="yrs" id="yrs"></div></div>
+<div class="card"><h2>Kapasitas pemantauan</h2><div class="big"><span id="capV">200</span> ha</div><input type="range" id="cap" min="30" max="660" step="5" value="200"><p class="note">Geser untuk mengubah batas luas total zona yang bisa dipantau. Hasil Greedy & DP di peta ikut berubah.</p></div>
+</div>
+<div><div class="mapbox" id="mapbox"><svg id="svg"></svg>
+<div class="zoom"><button id="zi">+</button><button id="zo">−</button><button id="zr">⟲</button></div>
+<div class="legend"><b>Legenda</b><div><span class="sw" style="background:#d9c7a3"></span>Skor rendah</div><div><span class="sw" style="background:#6b2d12"></span>Skor tinggi</div><div><span class="sw" style="border:3px solid var(--g)"></span>Terpilih Greedy</div><div><span class="sw" style="border:3px dashed var(--d)"></span>Terpilih DP</div></div>
+<div class="tip" id="tip"></div></div>
+<p class="note">Klik zona untuk melihat karakternya. Scroll / tombol +/− untuk zoom, seret untuk menggeser. Bentuk zona berasal dari GeoJSON proyek (UTM 49S → WGS84).</p></div></div>
+<div class="two"><div class="card" id="info"></div><div class="card" id="sumA"></div></div>
+</div>
+
+<div class="pg" id="algo">
+<h1>EFEKTIVITAS ALGORITMA: Greedy vs Dynamic Programming</h1>
+<p class="sub" id="aSub"></p>
+<div class="card"><h2>Pengaturan</h2><div class="two"><div><div class="yrs" id="yrs2"></div></div><div>Kapasitas: <b id="capV2">200</b> ha<input type="range" id="cap2" min="30" max="660" step="5" value="200"><button id="simBtn" style="margin-top:6px">🧪 Muat simulasi “jebakan Greedy” (230 ha)</button></div></div><div id="simNote"></div></div>
+<div class="two"><div class="card" id="gC"></div><div class="card" id="dC"></div></div>
+<div class="two"><div class="card"><h2>Kualitas solusi (total skor)</h2><div id="chQ"></div><h2 style="margin-top:14px">Biaya komputasi (browser ini)</h2><div id="chT"></div><p class="note">Waktu diukur langsung di browser dengan performance.now(); angka Python di notebook: Greedy ≈ 0,06 ms vs DP ≈ 393–421 ms (tabel 6 × 20.001).</p></div>
+<div class="card" id="diag"></div></div>
+<div class="card"><h2>Faktor yang membuat hasil Greedy dan DP bisa mirip atau berbeda</h2><table><tr><th>Faktor</th><th>Mirip jika…</th><th>Berbeda jika…</th></tr>
+<tr><td>Korelasi skor vs luas</td><td>Zona berskor tinggi berluas kecil (E, D) → skor/ha searah skor</td><td>Zona berskor tertinggi berluas besar → memakan kapasitas</td></tr>
+<tr><td>Kapasitas</td><td>Longgar (zona terbaik muat semua) atau sangat sempit</td><td>Sedang: sisa kapasitas “nanggung” sehingga kombinasi kecil lebih baik</td></tr>
+<tr><td>Jumlah zona (n=5)</td><td>Ruang solusi hanya 2⁵ = 32 kombinasi</td><td>Banyak item & bobot beragam → celah optimal makin lebar</td></tr>
+<tr><td>Selisih skor antar zona</td><td>Skor E, D jauh di atas zona lain</td><td>Skor berdekatan → urutan skor kurang menentukan</td></tr></table></div>
+</div>
+
+<div class="pg" id="metode">
+<h1>METODE & DATA</h1><p class="sub">Alur dari citra satelit hingga rekomendasi zona (sama dengan notebook DAA Kelompok 2).</p>
+<div class="two"><div class="card"><h2>Bobot kriteria (Entropy)</h2><div id="wts"></div><p class="note">Kriteria dengan variasi antar zona/tahun lebih besar mendapat bobot lebih tinggi. Elevasi (26,3%) dan curah hujan (21,7%) paling berpengaruh.</p></div>
+<div class="card"><h2>Tahapan</h2><ol><li>Bagi AOI menjadi 5 zona (A–E) vertikal.</li><li>Normalisasi min-max: elevasi & NDVI “turun” (rendah = rawan), lainnya “naik”.</li><li>Bobot Entropy → skor prioritas = Σ bobot × nilai norm.</li><li>Skor zona = rata-rata 2020–2025 (atau per tahun).</li><li>Optimasi: pilih zona dengan skor total maksimum dalam kapasitas luas — <b>Greedy</b> (urut skor) vs <b>DP knapsack 0/1</b> (optimal).</li></ol></div></div>
+<div class="card"><h2>Skor per zona per tahun</h2><div style="overflow-x:auto"><table id="tbl"></table></div></div>
+</div>
+</main>
+<script>
+const DATA={"weights":{"elev":0.26312,"rain":0.21731,"ndwi":0.14204,"ndvi":0.1587,"vv":0.07355,"vh":0.14529},"rows":[{"t":2020,"z":"A","raw":{"vv":-17.4303,"vh":-23.594,"ndwi":0.1143,"ndvi":-0.0814,"rain":2138.72,"elev":5.0548},"norm":{"elev":0.0,"rain":0.7131,"ndwi":0.4596,"ndvi":0.3981,"vv":0.6005,"vh":0.6694},"skor":0.42482},{"t":2020,"z":"B","raw":{"vv":-17.8825,"vh":-24.345,"ndwi":0.0698,"ndvi":-0.0648,"rain":2138.72,"elev":4.2788},"norm":{"elev":0.2838,"rain":0.7131,"ndwi":0.3283,"ndvi":0.3367,"vv":0.4776,"vh":0.5438},"skor":0.44382},{"t":2020,"z":"C","raw":{"vv":-17.82,"vh":-24.2391,"ndwi":0.0953,"ndvi":-0.0804,"rain":2138.72,"elev":3.4655},"norm":{"elev":0.5812,"rain":0.7131,"ndwi":0.4036,"ndvi":0.3945,"vv":0.4946,"vh":0.5615},"skor":0.54576},{"t":2020,"z":"D","raw":{"vv":-17.081,"vh":-23.6409,"ndwi":0.2977,"ndvi":-0.2445,"rain":2138.72,"elev":2.3985},"norm":{"elev":0.9714,"rain":0.7131,"ndwi":1.0,"ndvi":1.0,"vv":0.6955,"vh":0.6615},"skor":0.85855},{"t":2020,"z":"E","raw":{"vv":-16.3277,"vh":-22.8014,"ndwi":0.217,"ndvi":-0.1644,"rain":2138.72,"elev":2.3204},"norm":{"elev":1.0,"rain":0.7131,"ndwi":0.7623,"ndvi":0.7045,"vv":0.9003,"vh":0.802},"skor":0.8209},{"t":2021,"z":"A","raw":{"vv":-17.5845,"vh":-23.3395,"ndwi":0.101,"ndvi":-0.0766,"rain":2191.57,"elev":5.0548},"norm":{"elev":0.0,"rain":0.7785,"ndwi":0.4204,"ndvi":0.3804,"vv":0.5586,"vh":0.712},"skor":0.43377},{"t":2021,"z":"B","raw":{"vv":-17.042,"vh":-23.8903,"ndwi":0.0387,"ndvi":-0.0341,"rain":2191.57,"elev":4.2788},"norm":{"elev":0.2838,"rain":0.7785,"ndwi":0.2369,"ndvi":0.2234,"vv":0.7061,"vh":0.6198},"skor":0.45491},{"t":2021,"z":"C","raw":{"vv":-17.5287,"vh":-23.8443,"ndwi":0.0817,"ndvi":-0.0545,"rain":2191.57,"elev":3.4655},"norm":{"elev":0.5812,"rain":0.7785,"ndwi":0.3636,"ndvi":0.2989,"vv":0.5738,"vh":0.6275},"skor":0.55455},{"t":2021,"z":"D","raw":{"vv":-16.4898,"vh":-22.9472,"ndwi":0.1352,"ndvi":-0.0903,"rain":2191.57,"elev":2.3985},"norm":{"elev":0.9714,"rain":0.7785,"ndwi":0.5212,"ndvi":0.431,"vv":0.8562,"vh":0.7776},"skor":0.74314},{"t":2021,"z":"E","raw":{"vv":-16.0257,"vh":-22.0409,"ndwi":0.1429,"ndvi":-0.0854,"rain":2191.57,"elev":2.3204},"norm":{"elev":1.0,"rain":0.7785,"ndwi":0.544,"ndvi":0.4128,"vv":0.9824,"vh":0.9292},"skor":0.78232},{"t":2022,"z":"A","raw":{"vv":-17.0926,"vh":-23.2133,"ndwi":0.0233,"ndvi":-0.0049,"rain":2210.11,"elev":5.0548},"norm":{"elev":0.0,"rain":0.8014,"ndwi":0.1913,"ndvi":0.1158,"vv":0.6924,"vh":0.7331},"skor":0.37714},{"t":2022,"z":"B","raw":{"vv":-17.1428,"vh":-23.7743,"ndwi":0.0689,"ndvi":-0.0551,"rain":2210.11,"elev":4.2788},"norm":{"elev":0.2838,"rain":0.8014,"ndwi":0.3257,"ndvi":0.3009,"vv":0.6787,"vh":0.6392},"skor":0.48561},{"t":2022,"z":"C","raw":{"vv":-18.4661,"vh":-23.965,"ndwi":0.0957,"ndvi":-0.0624,"rain":2210.11,"elev":3.4655},"norm":{"elev":0.5812,"rain":0.8014,"ndwi":0.4047,"ndvi":0.328,"vv":0.3189,"vh":0.6073},"skor":0.5483},{"t":2022,"z":"D","raw":{"vv":-18.3844,"vh":-23.3129,"ndwi":0.201,"ndvi":-0.1217,"rain":2210.11,"elev":2.3985},"norm":{"elev":0.9714,"rain":0.8014,"ndwi":0.7151,"ndvi":0.5468,"vv":0.3412,"vh":0.7164},"skor":0.74727},{"t":2022,"z":"E","raw":{"vv":-16.6911,"vh":-21.7838,"ndwi":0.1562,"ndvi":-0.054,"rain":2210.11,"elev":2.3204},"norm":{"elev":1.0,"rain":0.8014,"ndwi":0.5831,"ndvi":0.2968,"vv":0.8015,"vh":0.9723},"skor":0.7674},{"t":2023,"z":"A","raw":{"vv":-17.9332,"vh":-23.5096,"ndwi":-0.0181,"ndvi":0.0264,"rain":1562.44,"elev":5.0548},"norm":{"elev":0.0,"rain":0.0,"ndwi":0.0693,"ndvi":0.0,"vv":0.4638,"vh":0.6835},"skor":0.14327},{"t":2023,"z":"B","raw":{"vv":-16.4011,"vh":-23.4559,"ndwi":-0.0416,"ndvi":0.0224,"rain":1562.44,"elev":4.2788},"norm":{"elev":0.2838,"rain":0.0,"ndwi":0.0,"ndvi":0.0148,"vv":0.8803,"vh":0.6925},"skor":0.24238},{"t":2023,"z":"C","raw":{"vv":-15.961,"vh":-23.5572,"ndwi":0.0007,"ndvi":-0.0017,"rain":1562.44,"elev":3.4655},"norm":{"elev":0.5812,"rain":0.0,"ndwi":0.1248,"ndvi":0.1039,"vv":1.0,"vh":0.6756},"skor":0.35885},{"t":2023,"z":"D","raw":{"vv":-16.6067,"vh":-22.9544,"ndwi":-0.0054,"ndvi":-0.0057,"rain":1562.44,"elev":2.3985},"norm":{"elev":0.9714,"rain":0.0,"ndwi":0.1069,"ndvi":0.1187,"vv":0.8245,"vh":0.7764},"skor":0.46306},{"t":2023,"z":"E","raw":{"vv":-16.7674,"vh":-21.618,"ndwi":0.0688,"ndvi":-0.0542,"rain":1562.44,"elev":2.3204},"norm":{"elev":1.0,"rain":0.0,"ndwi":0.3255,"ndvi":0.2976,"vv":0.7808,"vh":1.0},"skor":0.55929},{"t":2024,"z":"A","raw":{"vv":-18.4072,"vh":-26.7156,"ndwi":0.1271,"ndvi":-0.1085,"rain":1744.3,"elev":5.0548},"norm":{"elev":0.0,"rain":0.225,"ndwi":0.4973,"ndvi":0.4981,"vv":0.3349,"vh":0.1471},"skor":0.24458},{"t":2024,"z":"B","raw":{"vv":-16.9005,"vh":-26.2693,"ndwi":-0.0049,"ndvi":-0.0122,"rain":1744.3,"elev":4.2788},"norm":{"elev":0.2838,"rain":0.225,"ndwi":0.1084,"ndvi":0.1426,"vv":0.7446,"vh":0.2218},"skor":0.24858},{"t":2024,"z":"C","raw":{"vv":-18.9134,"vh":-27.5949,"ndwi":0.0685,"ndvi":-0.0635,"rain":1744.3,"elev":3.4655},"norm":{"elev":0.5812,"rain":0.225,"ndwi":0.3245,"ndvi":0.3319,"vv":0.1973,"vh":0.0},"skor":0.31511},{"t":2024,"z":"D","raw":{"vv":-19.6392,"vh":-27.4248,"ndwi":0.2386,"ndvi":-0.2021,"rain":1744.3,"elev":2.3985},"norm":{"elev":0.9714,"rain":0.225,"ndwi":0.8259,"ndvi":0.8436,"vv":0.0,"vh":0.0285},"skor":0.55981},{"t":2024,"z":"E","raw":{"vv":-17.4678,"vh":-24.7194,"ndwi":0.1555,"ndvi":-0.1007,"rain":1744.3,"elev":2.3204},"norm":{"elev":1.0,"rain":0.225,"ndwi":0.581,"ndvi":0.4692,"vv":0.5903,"vh":0.4811},"skor":0.58233},{"t":2025,"z":"A","raw":{"vv":-16.7533,"vh":-25.829,"ndwi":0.0565,"ndvi":-0.0359,"rain":2370.62,"elev":5.0548},"norm":{"elev":0.0,"rain":1.0,"ndwi":0.2893,"ndvi":0.2302,"vv":0.7846,"vh":0.2955},"skor":0.39556},{"t":2025,"z":"B","raw":{"vv":-17.654,"vh":-27.1467,"ndwi":0.0697,"ndvi":-0.0616,"rain":2370.62,"elev":4.2788},"norm":{"elev":0.2838,"rain":1.0,"ndwi":0.3283,"ndvi":0.325,"vv":0.5397,"vh":0.075},"skor":0.44077},{"t":2025,"z":"C","raw":{"vv":-18.1927,"vh":-27.2794,"ndwi":0.0937,"ndvi":-0.0627,"rain":2370.62,"elev":3.4655},"norm":{"elev":0.5812,"rain":1.0,"ndwi":0.3989,"ndvi":0.329,"vv":0.3933,"vh":0.0528},"skor":0.5157},{"t":2025,"z":"D","raw":{"vv":-17.4195,"vh":-26.3141,"ndwi":0.1902,"ndvi":-0.1451,"rain":2370.62,"elev":2.3985},"norm":{"elev":0.9714,"rain":1.0,"ndwi":0.6833,"ndvi":0.6333,"vv":0.6035,"vh":0.2143},"skor":0.74597},{"t":2025,"z":"E","raw":{"vv":-16.4544,"vh":-24.1145,"ndwi":0.1568,"ndvi":-0.1013,"rain":2370.62,"elev":2.3204},"norm":{"elev":1.0,"rain":1.0,"ndwi":0.5848,"ndvi":0.4717,"vv":0.8659,"vh":0.5823},"skor":0.78663}]}, ZONES={"A":{"type":"Polygon","coordinates":[[[112.70313,-7.52871],[112.70366,-7.52803],[112.70479,-7.52348],[112.70795,-7.5113],[112.70812,-7.51129],[112.70823,-7.54051],[112.70588,-7.54024],[112.70285,-7.5386],[112.70305,-7.53692],[112.70292,-7.53473],[112.70279,-7.53273],[112.70251,-7.53241],[112.70313,-7.52871]]]},"B":{"type":"Polygon","coordinates":[[[112.71357,-7.54201],[112.71091,-7.54176],[112.71035,-7.54108],[112.70963,-7.54096],[112.70845,-7.54054],[112.70823,-7.54051],[112.70812,-7.51129],[112.70969,-7.51125],[112.711,-7.51189],[112.71226,-7.51213],[112.71381,-7.51297],[112.71392,-7.54163],[112.71357,-7.54201]]]},"C":{"type":"Polygon","coordinates":[[[112.71859,-7.54216],[112.71479,-7.54116],[112.714,-7.54154],[112.71392,-7.54163],[112.71381,-7.51297],[112.71449,-7.51334],[112.7195,-7.51388],[112.71958,-7.53395],[112.71882,-7.53409],[112.71857,-7.53421],[112.71959,-7.5369],[112.7196,-7.53868],[112.71859,-7.54216]]]},"D":{"type":"MultiPolygon","coordinates":[[[[112.71968,-7.53714],[112.71973,-7.53825],[112.7196,-7.53868],[112.71959,-7.5369],[112.71968,-7.53714]]],[[[112.72516,-7.52553],[112.72471,-7.5257],[112.72133,-7.53363],[112.71958,-7.53395],[112.7195,-7.51388],[112.72203,-7.51415],[112.72269,-7.51462],[112.72271,-7.51568],[112.72265,-7.51666],[112.72237,-7.51819],[112.72521,-7.51918],[112.72524,-7.52556],[112.72516,-7.52553]]]]},"E":{"type":"Polygon","coordinates":[[[112.73087,-7.52168],[112.72951,-7.52578],[112.7284,-7.52553],[112.72795,-7.52668],[112.72524,-7.52556],[112.72521,-7.51918],[112.72561,-7.51932],[112.72591,-7.52012],[112.72947,-7.521],[112.73091,-7.52104],[112.73087,-7.52168]]]}};
+const LUAS={A:124.602788,B:205.445598,C:191.472093,D:99.92385,E:33.834724};
+const ZN=['A','B','C','D','E'], YEARS=[2020,2021,2022,2023,2024,2025];
+const CRIT={elev:'Elevasi (m)',rain:'Curah hujan (mm)',ndwi:'NDWI',ndvi:'NDVI',vv:'VV (dB)',vh:'VH (dB)'};
+const NK={elev:'elev',rain:'rain',ndwi:'ndwi',ndvi:'ndvi',vv:'vv',vh:'vh'};
+const SIM={B:.85,E:.52,D:.48,A:.30,C:.20};
+let state={year:'avg',cap:200,sel:'E',sim:false};
+const $=s=>document.querySelector(s), f=(x,d=4)=>Number(x).toFixed(d).replace('.',',');
+/* ---- data ---- */
+function zoneData(z,y){
+ const r=DATA.rows.filter(a=>a.z===z&&(y==='avg'||a.t===y));
+ const m=k=>r.reduce((s,a)=>s+a.raw[k],0)/r.length, n=k=>r.reduce((s,a)=>s+a.norm[k],0)/r.length;
+ const raw={},norm={};for(const k in CRIT){raw[k]=m(k);norm[k]=n(k)}
+ return {z,luas:LUAS[z],skor:state.sim?SIM[z]:r.reduce((s,a)=>s+a.skor,0)/r.length,raw,norm};
+}
+const items=()=>ZN.map(z=>zoneData(z,state.year));
+/* ---- algoritma ---- */
+const W=l=>Math.ceil(l*100-1e-9);
+function greedy(it,cap){const t=performance.now();const C=Math.floor(cap*100+1e-9);let w=0,pick=[];
+ [...it].sort((a,b)=>b.skor-a.skor).forEach(x=>{const b=W(x.luas);if(w+b<=C){pick.push(x);w+=b}});
+ return fin(pick,cap,performance.now()-t,{ops:it.length*Math.ceil(Math.log2(it.length)),cells:0})}
+function dp(it,cap){const t=performance.now();const n=it.length,C=Math.floor(cap*100+1e-9);
+ const T=[];for(let i=0;i<=n;i++)T.push(new Float64Array(C+1));
+ for(let i=1;i<=n;i++){const b=W(it[i-1].luas),v=it[i-1].skor;for(let j=0;j<=C;j++){const na=T[i-1][j],a=b<=j?T[i-1][j-b]+v:0;T[i][j]=a>na?a:na}}
+ let j=C,pick=[];for(let i=n;i>0;i--)if(T[i][j]>T[i-1][j]){pick.push(it[i-1]);j-=W(it[i-1].luas)}
+ pick.reverse();return fin(pick,cap,performance.now()-t,{ops:n*(C+1),cells:(n+1)*(C+1)})}
+function fin(p,cap,ms,x){const s=p.reduce((a,b)=>a+b.skor,0),l=p.reduce((a,b)=>a+b.luas,0);return{pick:p,names:p.map(a=>a.z),skor:s,luas:l,sisa:cap-l,ms,...x}}
+/* ---- peta ---- */
+const sv=$('#svg'),NS='http://www.w3.org/2000/svg';
+const B={x0:112.7025,x1:112.7309,y0:-7.5422,y1:-7.5113},SC=1e5,cos=Math.cos(7.53*Math.PI/180);
+const P=(lo,la)=>[((lo-B.x0)*cos*SC).toFixed(1),((B.y1-la)*SC).toFixed(1)];
+const VW=(B.x1-B.x0)*cos*SC,VH=(B.y1-B.y0)*SC;let vb={x:-40,y:-40,w:VW+80,h:VH+80};
+function pathOf(g){const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+ return polys.map(p=>p.map(r=>'M'+r.map(c=>P(c[0],c[1]).join(',')).join('L')+'Z').join('')).join('')}
+const col=s=>{const t=Math.max(0,Math.min(1,(s-.1)/.8)),a=[217,199,163],b=[107,45,18];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`};
+function cen(g){const pts=(g.type==='Polygon'?[g.coordinates]:g.coordinates).flat(2).length?(g.type==='Polygon'?[g.coordinates]:g.coordinates):[];
+ let xs=[],ys=[];pts.forEach(p=>p[0].forEach(c=>{const q=P(c[0],c[1]);xs.push(+q[0]);ys.push(+q[1])}));return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]}
+function setVB(){sv.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function drawMap(){const it=items(),g=greedy(it,state.cap),d=dp(it,state.cap);
+ const rank=[...it].sort((a,b)=>b.skor-a.skor).map(a=>a.z);let h='<defs><pattern id="gr" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#ffffff10"/></pattern></defs><rect x="-2000" y="-2000" width="6000" height="6000" fill="url(#gr)"/>';
+ it.forEach(a=>{h+=`<path class="zp" data-z="${a.z}" d="${pathOf(ZONES[a.z])}" fill="${col(a.skor)}" fill-opacity=".9" ${state.sel===a.z?'style="stroke:#fff;stroke-width:3.5"':''}/>`});
+ it.forEach(a=>{if(g.names.includes(a.z))h+=`<path class="ring" d="${pathOf(ZONES[a.z])}" stroke="#2f5fb3" stroke-width="7"/>`});
+ it.forEach(a=>{if(d.names.includes(a.z))h+=`<path class="ring" d="${pathOf(ZONES[a.z])}" stroke="#e53935" stroke-width="${g.names.includes(a.z)?3:6}" ${g.names.includes(a.z)?'stroke-dasharray="9 9"':''}/>`});
+ it.forEach(a=>{const c=cen(ZONES[a.z]);h+=`<text class="zl" x="${c[0]}" y="${c[1]}" text-anchor="middle" font-size="34">${a.z}</text><text class="zl" x="${c[0]}" y="${c[1]+34}" text-anchor="middle" font-size="22">${f(a.skor,3)}</text>`});
+ sv.innerHTML=h;
+ sv.querySelectorAll('.zp').forEach(p=>{p.onclick=()=>{state.sel=p.dataset.z;render()};
+  p.onmousemove=e=>{const a=it.find(x=>x.z===p.dataset.z),t=$('#tip'),r=$('#mapbox').getBoundingClientRect();t.style.display='block';t.style.left=e.clientX-r.left+12+'px';t.style.top=e.clientY-r.top+12+'px';t.innerHTML=`<b>Zona ${a.z}</b> · skor ${f(a.skor)} · peringkat ${rank.indexOf(a.z)+1}`};
+  p.onmouseleave=()=>$('#tip').style.display='none'});}
+/* ---- panel info ---- */
+const LVL=['Sangat Tinggi','Tinggi','Sedang','Rendah','Sangat Rendah'];
+function info(){const it=items(),a=it.find(x=>x.z===state.sel),rank=[...it].sort((x,y)=>y.skor-x.skor).map(x=>x.z).indexOf(a.z);
+ const g=greedy(it,state.cap),d=dp(it,state.cap);
+ const stat=(g.names.includes(a.z)?'<span class="pill" style="background:var(--g)">Greedy ✓</span>':'<span class="pill" style="background:#8d7662">Greedy ✗</span>')+(d.names.includes(a.z)?'<span class="pill" style="background:var(--d)">DP ✓</span>':'<span class="pill" style="background:#8d7662">DP ✗</span>');
+ const bw={};let tot=0;for(const k in CRIT){bw[k]=DATA.weights[k]*a.norm[k];tot+=bw[k]}
+ $('#info').innerHTML=`<h2>Karakter Zona ${a.z} · ${state.year==='avg'?'rata-rata 2020–2025':state.year}${state.sim?' <span class="demo">SIMULASI</span>':''}</h2>${stat}
+ <div class="kv" style="margin-top:8px"><span>Skor prioritas</span><b>${f(a.skor)} · Prioritas ${LVL[rank]}</b><span>Luas</span><span>${f(a.luas,2)} ha</span><span>Skor per hektare</span><span>${f(a.skor/a.luas)}</span>
+ ${Object.keys(CRIT).map(k=>`<span>${CRIT[k]}</span><span>${f(a.raw[k],k==='rain'?0:3)}</span>`).join('')}</div>
+ ${state.sim?'':`<h2 style="margin-top:12px">Kontribusi ke skor</h2>`+Object.keys(CRIT).map(k=>`<div class="note">${CRIT[k]} · ${f(bw[k]/tot*100,0)}%</div><div class="bar"><i style="width:${bw[k]/tot*100}%"></i></div>`).join('')}
+ <p class="note">${a.z==='E'||a.z==='D'?'Zona dataran paling rendah (elevasi ≈ 2,3–2,4 m) dengan NDWI tinggi & NDVI rendah → kondisi basah, vegetasi minim, paling rawan.':a.z==='A'?'Zona tertinggi (≈ 5,1 m) → paling aman, skor terendah.':'Zona transisi elevasi menengah.'}</p>`;
+ $('#sumA').innerHTML=`<h2>Ringkasan algoritma (kapasitas ${state.cap} ha)</h2><div class="kv"><span>Greedy</span><b>${g.names.join(', ')||'–'} · skor ${f(g.skor)}</b><span>DP</span><b>${d.names.join(', ')||'–'} · skor ${f(d.skor)}</b><span>Selisih skor</span><b>${f(d.skor-g.skor)}</b><span>Luas terpantau</span><span>G ${f(g.luas,2)} ha · DP ${f(d.luas,2)} ha</span></div><p class="note">${d.skor-g.skor<1e-9?'Kedua algoritma menghasilkan total skor yang sama pada kondisi ini.':'⚠ Greedy menghasilkan solusi lebih rendah dari optimal.'}</p><button onclick="go('algo')">Lihat analisis lengkap →</button>`}
+/* ---- halaman algoritma ---- */
+function algo(){const it=items(),g=greedy(it,state.cap),d=dp(it,state.cap),same=Math.abs(d.skor-g.skor)<1e-9;
+ $('#aSub').textContent=`Data: ${state.sim?'SIMULASI (skor hipotetis)':state.year==='avg'?'rata-rata 2020–2025':'tahun '+state.year} · kapasitas ${state.cap} ha · 5 zona`;
+ $('#simNote').innerHTML=state.sim?'<div class="warn"><span class="demo">SIMULASI</span> Skor diubah (B=0,85; E=0,52; D=0,48; A=0,30; C=0,20) untuk memperlihatkan kasus ketika zona luas berskor tertinggi “menjebak” Greedy. Bukan data satelit asli.</div>':'';
+ const card=(t,r,c)=>`<h2 style="color:${c}">${t}</h2><div class="big">${f(r.skor)}</div><div class="kv"><span>Zona terpilih</span><b>${r.names.join(', ')||'–'}</b><span>Total luas</span><span>${f(r.luas,2)} ha</span><span>Sisa kapasitas</span><span>${f(r.sisa,2)} ha</span><span>Operasi ≈</span><span>${r.ops.toLocaleString('id')}</span><span>Sel tabel</span><span>${r.cells?r.cells.toLocaleString('id'):'– (tanpa tabel)'}</span></div><p class="note">${t.startsWith('G')?'Urutkan skor menurun, ambil bila muat. O(n log n). Tidak menjamin optimal.':'Isi tabel (n+1)×(W+1), backtracking. O(n·W). Menjamin optimal.'}</p>`;
+ $('#gC').innerHTML=card('GREEDY',g,'var(--g)');$('#dC').innerHTML=card('DYNAMIC PROGRAMMING',d,'var(--d)');
+ const mx=Math.max(g.skor,d.skor,.001),row=(n,v,m,c,l)=>`<div class="rowb"><span>${n}</span><div class="bar"><i style="width:${Math.max(2,v/m*100)}%;background:${c}"></i></div><b>${l}</b></div>`;
+ $('#chQ').innerHTML=row('Greedy',g.skor,mx,'var(--g)',f(g.skor,3))+row('DP',d.skor,mx,'var(--d)',f(d.skor,3));
+ const mt=Math.max(g.ms,d.ms,1e-3);$('#chT').innerHTML=row('Greedy',g.ms,mt,'var(--g)',f(g.ms,3)+' ms')+row('DP',d.ms,mt,'var(--d)',f(d.ms,2)+' ms');
+ const sorted=[...it].sort((a,b)=>b.skor-a.skor),dens=[...it].sort((a,b)=>b.skor/b.luas-a.skor/a.luas),aligned=sorted.map(x=>x.z).join()===dens.map(x=>x.z).join();
+ const nxt=sorted.find(x=>!g.names.includes(x.z)&&x.luas>g.sisa);
+ $('#diag').innerHTML=`<h2>Diagnosis otomatis</h2><p><span class="pill" style="background:${same?'#3d7a3d':'#b3261e'}">${same?'HASIL SAMA':'HASIL BERBEDA'}</span>${same?'':`DP unggul ${f((d.skor-g.skor)/g.skor*100,2)}%`}</p><ul style="padding-left:18px;margin:0"><li>Urutan zona menurut skor ${aligned?'<b>sama persis</b>':'<b>berbeda</b>'} dengan urutan skor/hektare (${sorted.map(x=>x.z).join('>')} vs ${dens.map(x=>x.z).join('>')}).</li><li>Sisa kapasitas Greedy ${f(g.sisa,1)} ha${nxt?` — zona ${nxt.z} (${f(nxt.luas,1)} ha) tidak muat`:''}.</li><li>Zona berskor tertinggi: ${sorted[0].z} (${f(sorted[0].luas,1)} ha, ${f(sorted[0].luas/state.cap*100,0)}% kapasitas).</li></ul><p class="note">${same?'Greedy sudah optimal di sini karena zona berskor tinggi juga kecil, sehingga tidak ada “kombinasi kecil” yang mengalahkan pilihan skor tertinggi.':'Greedy mengambil zona berskor tertinggi yang luas sehingga sisa kapasitas tak cukup untuk kombinasi dua zona; DP mengeksplorasi seluruh kombinasi.'}</p>`}
+/* ---- metode ---- */
+function metode(){const w=DATA.weights;$('#wts').innerHTML=Object.keys(CRIT).sort((a,b)=>w[b]-w[a]).map(k=>`<div class="rowb"><span>${CRIT[k].split(' ')[0]}</span><div class="bar"><i style="width:${w[k]*100/.27}%"></i></div><b>${f(w[k]*100,1)}%</b></div>`).join('');
+ $('#tbl').innerHTML='<tr><th>Zona</th>'+YEARS.map(y=>`<th>${y}</th>`).join('')+'<th>Rata-rata</th></tr>'+ZN.map(z=>`<tr><td><b>${z}</b></td>`+YEARS.map(y=>{const s=zoneData(z,y).skor;return`<td style="background:${col(s)}${'cc'};color:${s>.55?'#fff':'#2b2018'}">${f(s,3)}</td>`}).join('')+`<td><b>${f(zoneData(z,'avg').skor,3)}</b></td></tr>`).join('')}
+/* ---- kontrol ---- */
+function yearBtns(id){$(id).innerHTML=YEARS.map(y=>`<button data-y="${y}" class="${!state.sim&&state.year===y?'on':''}">${y}</button>`).join('')+`<button class="full ${!state.sim&&state.year==='avg'?'on':''}" data-y="avg">Rata-rata 2020–2025</button>`;
+ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{state.year=b.dataset.y==='avg'?'avg':+b.dataset.y;state.sim=false;render()})}
+function render(){yearBtns('#yrs');yearBtns('#yrs2');$('#capV').textContent=$('#capV2').textContent=state.cap;$('#cap').value=$('#cap2').value=state.cap;
+ $('#sYear').textContent=state.sim?'Simulasi':state.year==='avg'?'Rata-rata 2020–2025':state.year+' (aktif)';drawMap();info();algo();metode()}
+['#cap','#cap2'].forEach(s=>$(s).oninput=e=>{state.cap=+e.target.value;render()});
+$('#simBtn').onclick=()=>{state.sim=true;state.cap=230;render()};
+function go(p){document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));location.hash=p;scrollTo(0,0)}
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+/* zoom & pan */
+function zoom(k,cx=.5,cy=.5){const nw=vb.w*k,nh=vb.h*k;vb.x+=(vb.w-nw)*cx;vb.y+=(vb.h-nh)*cy;vb.w=nw;vb.h=nh;setVB()}
+$('#zi').onclick=()=>zoom(.7);$('#zo').onclick=()=>zoom(1.4);$('#zr').onclick=()=>{vb={x:-40,y:-40,w:VW+80,h:VH+80};setVB()};
+sv.addEventListener('wheel',e=>{e.preventDefault();const r=sv.getBoundingClientRect();zoom(e.deltaY<0?.85:1.18,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+let dr=null;sv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,moved:0}};
+window.onpointermove=e=>{if(!dr)return;const r=sv.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height);vb.x-=(e.clientX-dr.x)*s;vb.y-=(e.clientY-dr.y)*s;dr.x=e.clientX;dr.y=e.clientY;setVB()};
+window.onpointerup=()=>dr=null;
+setVB();render();const h=location.hash.slice(1);if(['peta','algo','metode'].includes(h))go(h);
+</script></body></html>
