@@ -1,6 +1,8 @@
 # LUMORA — Optimasi Prioritas Pemantauan Zona Lumpur Lapindo
 Porong, Sidoarjo, Jawa Timur, Indonesia
 
+---
+
 Proyek Tugas Akhir mata kuliah **Desain dan Analisis Algoritma (DAA)**, Kelompok 2.
 
 LUMORA membantu menentukan zona mana di area Lumpur Lapindo (Porong, Sidoarjo) yang sebaiknya dipantau lebih dulu ketika kapasitas pemantauan terbatas. Dua algoritma dibandingkan: **Greedy** dan **Dynamic Programming (DP) knapsack 0/1**.
