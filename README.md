@@ -25,9 +25,7 @@ LUMORA membantu menentukan zona mana di area Lumpur Lapindo (Porong, Sidoarjo) y
 
 ## Metode
 
-1. **Normalisasi min-max** pada tiap fitur. Fitur Elevasi, NDVI, VV, VH diarahkan "turun" (nilai kecil berarti risiko tinggi). Fitur Curah hujan dan NDWI diarahkan "naik".
-### Skor urgensi
-
+- **Normalisasi min-max** pada tiap fitur. Fitur Elevasi, NDVI, VV, VH diarahkan "turun" (nilai kecil berarti risiko tinggi). Fitur Curah hujan dan NDWI diarahkan "naik".
 - **Skor baris** = rata-rata sederhana 6 fitur ternormalisasi (bobot sama, 1/6 per fitur).
 - **Skor zona** = rata-rata skor baris pada zona tersebut.
 
@@ -59,7 +57,7 @@ $$
 
 Base case: `dp[0][c] = 0` dan `dp[i][0] = 0`. Luas dikali 100 lalu dibulatkan, sehingga ketelitian 0,01 ha.
 
-## 📈 Hasil pada Kapasitas 200 ha
+## Hasil pada Kapasitas 200 ha
 
 | Metode | Zona terpilih | Luas (ha) | Total urgensi | Waktu | Memori |
 | :-- | :-: | --: | --: | --: | --: |
