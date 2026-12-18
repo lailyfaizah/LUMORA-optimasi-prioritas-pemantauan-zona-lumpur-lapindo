@@ -1,4 +1,4 @@
-# LUMORA: Optimasi Prioritas Pemantauan Zona Lumpur Lapindo
+# LUMORA : Optimasi Prioritas Pemantauan Zona Lumpur Lapindo
 
 Proyek Tugas Akhir mata kuliah **Desain dan Analisis Algoritma (DAA)**, Kelompok 2.
 
