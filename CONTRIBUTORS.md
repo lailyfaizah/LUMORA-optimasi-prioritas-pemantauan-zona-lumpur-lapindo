@@ -1,6 +1,6 @@
 # Kontributor
 
-Proyek ini dikerjakan oleh 4 anggota Kelompok 2. Profil lengkap ada di folder [`contributors/`](contributors/).
+Proyek ini dikerjakan oleh 5 anggota Kelompok 2. Profil lengkap ada di folder [`contributors/`](contributors/).
 
 | No. | Nama | NIM | GitHub |
 |---|---|---|---|
