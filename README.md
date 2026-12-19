@@ -105,4 +105,4 @@ Buka [halaman dashboard](https://lailyfaizah.github.io/LUMORA-optimasi-prioritas
 Lihat [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Tujuan Penelitian
-Pengembangan LUMORA bertujuan untuk  mengidentifikasi kondisi perubahan wilayah Lumpur Lapindo Sidoarjo melalui data penginderaan jauh, menentukan skor urgensi tiap zona pemantauan, serta mengoptimalkan dan membandingkan algoritma Greedy dan Dynamic Programming dalam pemilihan zona pada kapasitas pemantauan terbatas.
+Pengembangan LUMORA bertujuan untuk  mengidentifikasi kondisi perubahan wilayah Lumpur Lapindo Sidoarjo melalui data penginderaan jauh, menentukan skor urgensi tiap zona pemantauan, serta mengoptimalkan dan membandingkan algoritma Greedy dan Dynamic Programming dalam pemilihan zona pada kapasitas pemantauan yang terbatas.
